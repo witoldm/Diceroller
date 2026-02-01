@@ -1,0 +1,99 @@
+[gd_scene load_steps=4 format=3 uid="uid://main_menu_scene"]
+
+[ext_resource type="Script" path="res://src/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://src/ui/dice_preview.gd" id="2_preview"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.1, 0.12, 0.15, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7, 0.75, 0.8, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 2
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.1, 0.12, 1)
+
+[node name="DiceViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -250.0
+offset_top = -180.0
+offset_right = 250.0
+offset_bottom = 120.0
+stretch = true
+
+[node name="DiceViewport" type="SubViewport" parent="DiceViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(500, 300)
+
+[node name="Camera3D" type="Camera3D" parent="DiceViewportContainer/DiceViewport"]
+transform = Transform3D(0.707107, -0.408248, 0.577350, 0, 0.816497, 0.577350, -0.707107, -0.408248, 0.577350, 3, 3, 3)
+projection = 1
+size = 2.5
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DiceViewportContainer/DiceViewport"]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 5, 5, 5)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DiceViewportContainer/DiceViewport"]
+environment = SubResource("Environment_preview")
+
+[node name="DicePreview" type="Node3D" parent="DiceViewportContainer/DiceViewport"]
+script = ExtResource("2_preview")
+
+[node name="UI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+
+[node name="Title" type="Label" parent="UI"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "DICE PUZZLE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UI"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Roll to the target with the right face up"
+horizontal_alignment = 1
+modulate = Color(0.7, 0.7, 0.7, 1)
+
+[node name="SpacerTop" type="Control" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 350)
+
+[node name="StartButton" type="Button" parent="UI"]
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(200, 60)
+text = "START GAME"
+
+[node name="SpacerBottom" type="Control" parent="UI"]
+layout_mode = 2
+size_flags_vertical = 3
